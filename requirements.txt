@@ -1,0 +1,59 @@
+# =====================================================================
+# FinStock Research Assistant — Python deps
+# Target: Python 3.11, macOS (Apple Silicon)
+# Pinned with lower bounds so pip resolves recent compatible versions
+# without forcing a re-run when a patch release lands.
+# =====================================================================
+
+# --- Orchestration & framework ---------------------------------------
+langgraph>=0.2.50
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0          # OpenRouter is OpenAI-API-compatible
+langchain-community>=0.3.0       # EnsembleRetriever, Chroma wrapper, BM25Retriever
+langchain-chroma>=0.1.4
+langchain-huggingface>=0.1.0     # canonical BGE wrapper (handles query prefix)
+langsmith>=0.1.140
+
+# --- Schemas & config -------------------------------------------------
+pydantic>=2.7,<3
+python-dotenv>=1.0.1
+
+# --- Market data ------------------------------------------------------
+yfinance>=0.2.40
+nsepython>=2.95                  # NSE intraday reliability fallback
+finnhub-python>=2.4.20           # US news + fundamentals
+fredapi>=0.5.2                   # US macro
+
+# --- Technical indicators (NOT pandas-ta — that's archived) -----------
+pandas-ta-classic>=0.3.14
+pandas>=2.2.0
+numpy>=1.26.0,<3
+
+# --- News (keyless fallback for non-US) -------------------------------
+feedparser>=6.0.11               # Google News RSS
+
+# --- RAG --------------------------------------------------------------
+chromadb>=0.5.0
+sentence-transformers>=3.0.0     # downloads BAAI/bge-small-en-v1.5 on first use
+rank-bm25>=0.2.2
+pypdf>=4.3.0                     # SEBI PDF ingestion
+
+# --- Caching (lightweight, file-based — no Redis on M2 Air) ----------
+diskcache>=5.6.3
+
+# --- HTTP / resilience -----------------------------------------------
+httpx>=0.27.0
+tenacity>=8.5.0
+json-repair>=0.30.0               # tolerant parser for occasionally-malformed free-tier LLM JSON
+
+# --- Backend (serves the React frontend) -----------------------------
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sse-starlette>=2.1.0             # Server-Sent Events for streaming responses
+
+# --- Charts (Python-side; serialized to JSON for the React renderer) -
+plotly>=5.22.0
+
+# --- Dev / eval -------------------------------------------------------
+rich>=13.7.1                     # pretty eval harness output

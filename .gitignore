@@ -1,0 +1,52 @@
+# Secrets
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Data — vector store is rebuilt from source; do not commit
+data/chroma_db/
+*.sqlite3
+*.parquet
+
+# Node / frontend
+node_modules/
+frontend/dist/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# Caches
+.cache/
+.diskcache/
+*.cache
+
+# LangSmith local artifacts
+.langsmith/
+
+# Embeddings model download cache (kept by HuggingFace under ~/.cache by default;
+# this catches any local override)
+models/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
